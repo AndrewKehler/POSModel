@@ -1,0 +1,9 @@
+# product_encoder.py
+from pos.product import Product
+import json
+
+class ProductEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, Product):
+            return {"__type__":"Product","upc":obj.upc, "description":obj.description, "price":obj.price}
+        return super().default(obj)
